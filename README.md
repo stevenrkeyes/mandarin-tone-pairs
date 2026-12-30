@@ -8,12 +8,6 @@ Live site: https://stevenrkeyes.github.io/mandarin-tone-pairs/
 
 Word frequencies come from [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1. Pinyin comes from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), through the [pycccedict](https://github.com/patrickpei/pycccedict) package. The short English meanings are original to this repository.
 
-- Only words with their own CC-CEDICT entry are counted, so phrases like 一个 are left out.
-- Words are placed by their dictionary tones, before tone changes in speech.
-- A few words are excluded by hand, including 不是. See `EXCLUDED` in [`make_tone_table.py`](make_tone_table.py).
-
-The table is also available as a spreadsheet file, [`tone_pairs.csv`](tone_pairs.csv).
-
 ## Rebuilding the page
 
 ```bash
@@ -21,7 +15,7 @@ pip install -r requirements.txt
 python make_tone_table.py
 ```
 
-This rewrites `index.html` and `tone_pairs.csv`. To preview the page, open `index.html` in a browser.
+This rewrites `index.html`. To preview the page, open `index.html` in a browser.
 
 ## License
 

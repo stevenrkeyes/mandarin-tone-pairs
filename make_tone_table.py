@@ -1,12 +1,11 @@
 """Make the Mandarin tone-pair table.
 
-Writes index.html (the web page) and tone_pairs.csv next to this script,
-replacing any that are already there.
+Writes index.html (the web page) next to this script, replacing any that is
+already there.
 
 Setup:  pip install -r requirements.txt
 Run:    python make_tone_table.py
 """
-import csv
 import math
 from pathlib import Path
 from string import Template
@@ -432,35 +431,13 @@ document.addEventListener("pointerleave", () => { tooltip.hidden = true; });
 
 
 # ---------------------------------------------------------------------------
-# Writing the files
+# Writing the page
 # ---------------------------------------------------------------------------
-
-def write_csv(chosen, path):
-    # "utf-8-sig" lets Excel recognize the Chinese characters.
-    with open(path, "w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow([
-            "first_tone", "second_tone", "rank", "word",
-            "pinyin", "meaning", "per_million_words",
-        ])
-        for (first_tone, second_tone), words in chosen.items():
-            for rank, word in enumerate(words, start=1):
-                writer.writerow([
-                    first_tone,
-                    "neutral" if second_tone == "5" else second_tone,
-                    rank,
-                    word.text,
-                    format_pinyin(word.pinyin),
-                    MEANINGS[word.text],
-                    round(word.per_million, 1),
-                ])
-
 
 def main():
     chosen = choose_words()
     page = build_page(chosen)
     (OUTPUT_FOLDER / "index.html").write_text(page, encoding="utf-8", newline="\n")
-    write_csv(chosen, OUTPUT_FOLDER / "tone_pairs.csv")
     print(f"Wrote {sum(map(len, chosen.values()))} words to {OUTPUT_FOLDER}")
 
 
